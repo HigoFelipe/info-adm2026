@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Informática Básica — Verificador do professor</title>
+<style>
+body{font-family:Arial,sans-serif;max-width:720px;margin:24px auto;padding:0 14px;color:#222}
+h1{font-size:20px}label{display:block;margin:12px 0 4px;font-weight:bold;font-size:14px}
+input{width:100%;padding:8px;font-size:15px;box-sizing:border-box}button{margin-top:14px;padding:10px 18px;font-size:15px;cursor:pointer}
+table{border-collapse:collapse;margin-top:14px;width:100%}td,th{border:1px solid #bbb;padding:5px 8px;font-size:14px;text-align:left}
+.ok{color:#0a7a2f;font-weight:bold}.bad{color:#b00020;font-weight:bold}.note{font-size:13px;color:#555;margin-top:10px}
+</style></head><body>
+<h1>Informática Básica (Administração) — verificador do código de resultado</h1>
+<label>Nome (como o aluno digitou)</label><input id="nome">
+<label>Matrícula (2 dígitos)</label><input id="mat" maxlength="2">
+<label>Código (ex.: INF-07-1A2B3C4D)</label><input id="cod">
+<button onclick="verificar()">Verificar</button>
+<div id="out"></div>
+<p class="note">Limite: o código é gerado no navegador do aluno. Dificulta cópia casual e "chute" de nota, mas quem lê o código-fonte da página consegue forjar. Se a nota importar muito, confira alguns alunos por sorteio (pergunte por que uma alternativa é a certa).</p>
+<script>
+const TOP=["Phishing por e-mail","Golpe do novo número (WhatsApp)","Senha segura","Verificação em duas etapas","Wi-Fi público","Ransomware e backup","QR Code Pix falso","IA: alucinação","IA: dados de clientes em chatbot","Deepfake","IA no trabalho escolar","LGPD: necessidade e finalidade","LGPD: dado sensível","Cookies","Nuvem / SaaS","Memória RAM","Software livre","E-mail: CCO","Planilha: SOMA","Planilha: referência absoluta"];
+function fnv(s){let h=2166136261>>>0;for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619)>>>0;return h}
+function normNome(n){return n.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase().replace(/[^A-Z]/g,"")}
+function verificar(){
+  const nome=document.getElementById("nome").value,mat=document.getElementById("mat").value.trim(),cod=document.getElementById("cod").value.trim().toUpperCase(),out=document.getElementById("out");
+  const m=cod.match(/^INF-(\d\d)-([0-9A-F]{8})$/);
+  if(!/^\d\d$/.test(mat)||!m){out.innerHTML='<p class="bad">Formato inválido (matrícula com 2 dígitos; código INF-XX-XXXXXXXX).</p>';return}
+  if(m[1]!==mat){out.innerHTML='<p class="bad">A matrícula do código ('+m[1]+') não bate com a informada ('+mat+').</p>';return}
+  const alvo=parseInt(m[2],16)>>>0,nm=normNome(nome);
+  for(let mask=0;mask<(1<<20);mask++){
+    if(fnv('INF|'+nm+'|'+mat+'|'+mask)===alvo){
+      let n=0,rows="";for(let k=0;k<20;k++){const ok=(mask>>k)&1;n+=ok;rows+='<tr><td>'+(k+1)+'. '+TOP[k]+'</td><td class="'+(ok?'ok">Acertou':'bad">Errou')+'</td></tr>'}
+      out.innerHTML='<p class="ok">Código válido para "'+nm+'" / '+mat+'.</p><p>Acertos: <b>'+n+'/20</b></p><table><tr><th>Questão</th><th>Resultado</th></tr>'+rows+'</table>';return}}
+  out.innerHTML='<p class="bad">Código NÃO confere com este nome e matrícula. Causas: nome diferente do digitado pelo aluno, matrícula errada, código copiado de outro aluno ou editado.</p>';
+}
+</script></body></html>
