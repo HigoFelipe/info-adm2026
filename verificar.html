@@ -16,7 +16,7 @@ table{border-collapse:collapse;margin-top:14px;width:100%}td,th{border:1px solid
 <div id="out"></div>
 <p class="note">Limite: o código é gerado no navegador do aluno. Dificulta cópia casual e "chute" de nota, mas quem lê o código-fonte da página consegue forjar. Se a nota importar muito, confira alguns alunos por sorteio (pergunte por que uma alternativa é a certa).</p>
 <script>
-const TOP=["Phishing por e-mail","Golpe do novo número (WhatsApp)","Senha segura","Verificação em duas etapas","Wi-Fi público","Ransomware e backup","QR Code Pix falso","IA: alucinação","IA: dados de clientes em chatbot","Deepfake","IA no trabalho escolar","LGPD: necessidade e finalidade","LGPD: dado sensível","Cookies","Nuvem / SaaS","Memória RAM","Software livre","E-mail: CCO","Planilha: SOMA","Planilha: referência absoluta"];
+const TOP=["Phishing: sinais e ação","Golpe do novo número: o que fazer depois","Política de senhas","2FA e engenharia social","Wi-Fi público","Backup contra ransomware (3-2-1)","QR Code Pix: nome do recebedor","IA: conferir informações","IA: o que colar no chatbot","Deepfake: medidas da empresa","IA no trabalho escolar","LGPD: finalidade","LGPD: eliminação de dados","Cookies: design enganoso","Nuvem: o que muda","RAM x SSD (diagnóstico)","Licenças e software livre","E-mail: CC x CCO","Planilha: SOMA e MÍNIMO","Planilha: referências mistas"];
 function fnv(s){let h=2166136261>>>0;for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619)>>>0;return h}
 function normNome(n){return n.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase().replace(/[^A-Z]/g,"")}
 function verificar(){
